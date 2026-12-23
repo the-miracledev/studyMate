@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'app_colors.dart';
 
 class AppTheme {
@@ -11,7 +10,8 @@ class AppTheme {
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.lightAccent,
       primary: AppColors.lightAccent,
-      surface: AppColors.lightPanel
+      surface: AppColors.lightPanel,
+      onSurface: AppColors.lightInk
     ),
 
     filledButtonTheme: FilledButtonThemeData(
@@ -32,7 +32,8 @@ class AppTheme {
       colorScheme: ColorScheme.fromSeed(
           seedColor: AppColors.darkAccent,
           primary: AppColors.darkAccent,
-          surface: AppColors.darkPanel
+          surface: AppColors.darkPanel,
+          onSurface: AppColors.darkInk
       ),
 
       filledButtonTheme: FilledButtonThemeData(
