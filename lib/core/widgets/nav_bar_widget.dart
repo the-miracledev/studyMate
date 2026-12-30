@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'destinations.dart';
+import '../../app/app_icons.dart';
+import '../../app/destinations.dart';
 
 class NavBarWidget extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
 
-  const NavBarWidget({
-    super.key,
-    required this.navigationShell,
-  });
+  const NavBarWidget({super.key, required this.navigationShell});
 
   @override
   Widget build(BuildContext context) {
@@ -23,15 +21,14 @@ class NavBarWidget extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Container(
-          height: 72,
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
           decoration: BoxDecoration(
-            color: colorScheme.surfaceContainer,
+            color: colorScheme.surface,
             borderRadius: BorderRadius.circular(36),
             boxShadow: [
               BoxShadow(
-                color: colorScheme.shadow.withAlpha(20),
-                blurRadius: 24,
+                color: Colors.black.withValues(alpha: .08),
+                blurRadius: 20,
                 offset: const Offset(0, 8),
               ),
             ],
@@ -53,37 +50,42 @@ class NavBarWidget extends StatelessWidget {
                     duration: const Duration(milliseconds: 250),
                     curve: Curves.easeInOutCubic,
                     margin: const EdgeInsets.symmetric(horizontal: 3),
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? colorScheme.primaryContainer
-                          : Colors.transparent,
-                      borderRadius: BorderRadius.circular(28),
-                    ),
+
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 6),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
-                            destination.icon,
-                            size: 22,
-                            color: isSelected
-                                ? colorScheme.onPrimaryContainer
-                                : colorScheme.onSurfaceVariant,
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: isSelected
+                                  ? colorScheme.primaryContainer
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(28),
+                            ),
+                            child: AppIcons.icon(
+                              destination.iconPath,
+                              size: 18,
+                              color: isSelected
+                                  ? colorScheme.primary
+                                  : colorScheme.onSurfaceVariant,
+                            ),
                           ),
-                          const SizedBox(height: 3),
+                          const SizedBox(height: 2),
                           Text(
                             destination.label,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: isSelected
-                                  ? FontWeight.w600
-                                  : FontWeight.w500,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
                               color: isSelected
-                                  ? colorScheme.onPrimaryContainer
+                                  ? colorScheme.primary
                                   : colorScheme.onSurfaceVariant,
                             ),
                           ),

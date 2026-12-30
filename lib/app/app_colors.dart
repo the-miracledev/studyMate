@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
+
+  static const Color primary = Color(0xFF1F6B50);
+
+
   // Light Theme Colors
   static const Color lightCanvas = Color(0xFFF4F1EA);
   static const Color lightPanel = Color(0xFFFFFDF8);
@@ -8,7 +12,7 @@ class AppColors {
   static const Color lightMuted = Color(0xFF4B5B53);
   static const Color lightLine = Color(0xFFD9DFD7);
   static const Color lightSoft = Color(0xFFE2F1E8);
-  static const Color lightAccent = Color(0xFF1F6B50);
+  static const Color lightAccent = Color(0xFF0F5A43);
   static const Color lightWarm = Color(0xFFF9E9DF);
   static const Color lightWarmInk = Color(0xFF8D3827);
   static const Color lightControl = Color(0xFF657B6F);

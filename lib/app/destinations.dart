@@ -1,15 +1,15 @@
-import 'package:flutter/material.dart';
+import 'app_icons.dart';
 
 class Destination {
-  const Destination({required this.icon, required this.label});
+  const Destination({required this.iconPath, required this.label});
 
-  final IconData icon;
+  final String iconPath;
   final String label;
 }
 
 const destinations = [
-  Destination(icon: Icons.home, label: 'Home'),
-  Destination(icon: Icons.calendar_today_outlined, label: 'Timetable'),
-  Destination(icon: Icons.assignment_outlined, label: 'Assignment'),
-  Destination(icon: Icons.timer_outlined, label: 'Timer'),
+  Destination(iconPath: AppIcons.home, label: 'Home'),
+  Destination(iconPath: AppIcons.calendar, label: 'Timetable'),
+  Destination(iconPath: AppIcons.list, label: 'Assignment'),
+  Destination(iconPath: AppIcons.timer, label: 'Timer'),
 ];

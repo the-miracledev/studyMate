@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'nav_bar_widget.dart';
+import '../core/widgets/nav_bar_widget.dart';
 
 class MainShell extends StatelessWidget {
   final StatefulNavigationShell navigationShell;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/home/presentation/home_screen.dart';
+import '../features/setting/presentation/setting_screen.dart';
 import '../features/timetable/presentation/timetable_screen.dart';
 import '../features/assignment/presentation/assignment_screen.dart';
 import '../features/timer/presentation/timer_screen.dart';
@@ -13,6 +14,11 @@ final GoRouter router = GoRouter(
   navigatorKey: _rootNavigatorKey,
   initialLocation: '/home',
   routes: [
+    GoRoute(
+      path: '/setting',
+      builder: (context, state) => const SettingScreen(),
+    ),
+
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
         return MainShell(navigationShell: navigationShell);
