@@ -17,38 +17,40 @@ class SettingScreen extends StatelessWidget {
 
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 0,
-            children: [
-              RoundButton(
-                iconPath: AppIcons.left,
-                iconColor: AppColors.primary,
-                onTap: () {context.pop();},
-              ),
-              SizedBox(height: 20),
-              Text(
-                "Make it yours",
-                style: TextStyle(
-                  color: AppColors.primary,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  height: .4,
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 0,
+              children: [
+                RoundButton(
+                  iconPath: AppIcons.left,
+                  iconColor: AppColors.primary,
+                  onTap: () {context.pop();},
                 ),
-              ),
-              Text(
-                "Settings",
-                style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
-              ),
-              Text(
-                'Manage your courses, appearance, and planner preferences.',
-                style: TextStyle(fontSize: 12, color: color.surfaceDim),
-              ),
-              SizedBox(height: 20,),
-              CourseSection(),
-            ],
+                SizedBox(height: 20),
+                Text(
+                  "Make it yours",
+                  style: TextStyle(
+                    color: AppColors.primary,
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    height: .4,
+                  ),
+                ),
+                Text(
+                  "Settings",
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900)
+                ),
+                Text(
+                  'Manage your courses, appearance, and planner preferences.',
+                  style: TextStyle(fontSize: 12, color: color.surfaceDim),
+                ),
+                SizedBox(height: 20,),
+                CourseSection(),
+              ],
+            ),
           ),
         ),
       ),

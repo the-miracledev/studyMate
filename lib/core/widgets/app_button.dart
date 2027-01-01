@@ -49,14 +49,14 @@ class AppButton extends StatelessWidget {
                     size: 14,
                     color: iconColor ?? AppColors.primary,
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width:6),
                 ],
                 Text(
                   label,
                   style: TextStyle(
                     fontSize: 12,
                     color: labelColor,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w900,
                   ),
                 ),
                 if (suffixIcon != null && suffixIcon!.isNotEmpty) ...[

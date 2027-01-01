@@ -9,7 +9,16 @@ part 'app_database.g.dart';
   tables: [Courses, Classes, Assignments, StudySessions, ActiveTimer],
 )
 class StudyMateDb extends _$StudyMateDb {
-  StudyMateDb() : super(driftDatabase(name: 'StudyMate'));
+  StudyMateDb()
+    : super(
+        driftDatabase(
+          name: 'StudyMate',
+          web: DriftWebOptions(
+            sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+            driftWorker: Uri.parse('drift_worker.js'),
+          ),
+        ),
+      );
 
   @override
   int get schemaVersion => 1;
