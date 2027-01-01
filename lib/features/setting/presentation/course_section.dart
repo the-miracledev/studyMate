@@ -40,15 +40,23 @@ class CourseSection extends ConsumerWidget {
                   showModalBottomSheet(
                     context: context,
                     builder: (context) => AddCourseSheet(
-                      onAdd: (courseCode, courseTitle) {
-                        ref
-                            .read(databaseProvider)
-                            .addCourse(
-                              CoursesCompanion.insert(
-                                courseCode: courseCode,
-                                courseTitle: courseTitle,
-                              ),
+                      onAdd: (courseCode, courseTitle) async {
+                        try{
+                          await ref
+                              .read(databaseProvider)
+                              .addCourse(
+                            CoursesCompanion.insert(
+                              courseCode: courseCode.trim().toUpperCase(),
+                              courseTitle: courseTitle.trim(),
+                            ),
+                          );
+                        } catch(e) {
+                          if(context.mounted){
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Course code already exists'))
                             );
+                          }
+                        }
                       },
                     ),
                   );

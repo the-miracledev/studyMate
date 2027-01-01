@@ -1,6 +1,10 @@
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:studymate/data/app_database.dart';
+import 'package:studymate/features/courses/presentation/add_course_sheet.dart';
 
+import '../../../data/database_provider.dart';
 import '../courses_provider.dart';
 
 class CourseList extends ConsumerWidget {
@@ -32,39 +36,70 @@ class CourseList extends ConsumerWidget {
             final course = courses[index];
             final courseCode = course.courseCode.toUpperCase();
             final courseTitle = course.courseTitle;
-            return Container(
-              margin: const EdgeInsets.only(top: 8),
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                border: Border.all(color: color.outline, width: .5),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Row(
-                spacing: 10,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: color.primaryContainer,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      courseCode,
-                      style: TextStyle(
-                        color: color.primary,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w900,
+            return GestureDetector(
+              onTap:  () {
+              showModalBottomSheet(
+                context: context,
+                builder: (context) => AddCourseSheet(
+                  courseToEdit: course,
+                  onDelete: () async {
+                    await ref.read(databaseProvider).deleteCourse(course.id);
+                  },
+                  onAdd: (newCourseCode, newCourseTitle) async {
+                    try{
+                      await ref.read(databaseProvider).updateCourse(
+                          CoursesCompanion(
+                            id:  Value(course.id),
+                            courseCode: Value(newCourseCode.trim().toUpperCase()),
+                            courseTitle: Value(newCourseTitle.trim()),
+                          )
+                      );
+                    }
+                    catch (e) {
+                      if(context.mounted){
+                        ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Course code already exists'))
+                        );
+                      }
+                    }
+                  },
+                ),
+              );
+            },
+              child: Container(
+                margin: const EdgeInsets.only(top: 8),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  border: Border.all(color: color.outline, width: .5),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  spacing: 10,
+                  children: [
+                       Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: color.primaryContainer,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          courseCode,
+                          style: TextStyle(
+                            color: color.primary,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
                       ),
+                    Text(
+                      courseTitle,
+                      style: TextStyle(fontWeight: FontWeight.w700),
                     ),
-                  ),
-                  Text(
-                    courseTitle,
-                    style: TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                ],
+                  ],
+                ),
               ),
             );
           },
